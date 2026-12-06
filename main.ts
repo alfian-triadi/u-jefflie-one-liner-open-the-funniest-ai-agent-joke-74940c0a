@@ -34,6 +34,12 @@ function validate(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("Entry line must be a single line.");
   }
+  if (/\s{2,}/.test(line)) {
+    throw new Error("Entry line must not contain doubled whitespace.");
+  }
+  if (line !== line.trim()) {
+    throw new Error("Entry line must not start or end with whitespace.");
+  }
 }
 
 const LINE = buildLine();
